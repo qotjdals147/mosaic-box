@@ -49,6 +49,16 @@ python3 tools/live_check.py             # 배포 후
 모자이크/블러/검은 박스 전환, 강도 조절, 되돌리기·전체 초기화, PNG·JPG 원본 해상도 저장,
 EXIF 제거(4032×3024 사진 5태그 → 0태그), 가로 오버플로 0, 사용법 시트 화면 내 표시, 문서 페이지 2종.
 
+## GitHub
+
+- 저장소: `https://github.com/qotjdals147/mosaic-box` (public) — **아직 생성되지 않음**
+- 이 작업 환경의 `gh` 통합 토큰에는 저장소 생성 권한이 없다(`POST /user/repos` → 403 `Resource not accessible by integration`).
+  저장소를 만든 뒤 이 폴더에서 아래를 실행하면 된다.
+  ```bash
+  cd apps/mosaic-box
+  git push -u origin main      # 로컬 커밋·remote 는 이미 준비됨
+  ```
+
 ## 배포 zip
 
 `index.html`, `styles.css`, `app.js`, `sample.png`, `og.png`, `ads.txt`, `robots.txt`, `sitemap.xml`,

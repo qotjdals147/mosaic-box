@@ -347,6 +347,19 @@ def main() -> None:
                     return ['.topbar', '.privacy', '.pick-row', '#stage', '.seg.three', '.action-row', '#saveBtn', '.foot'].map(pick);
                 }"""
             )
+            # localStorage 키 이름
+            keys = page.evaluate("() => Object.keys(localStorage)")
+            check("설정 저장 키 ap_mosaicbox_*", any(k.startswith("ap_mosaicbox_") for k in keys), keys)
+
+            # 320px 좁은 화면에서도 넘침 없음
+            page.goto("http://127.0.0.1:8123/", wait_until="load")
+            page.set_viewport_size({"width": 320, "height": 700})
+            page.wait_for_timeout(300)
+            narrow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+            check("320px 가로 오버플로 0", narrow <= 0, narrow)
+            page.screenshot(path=str(OUT / "mosaic-box-05-320-2026-12-15.png"))
+            page.set_viewport_size({"width": 390, "height": 844})
+
             # 개인정보처리방침·이용약관
             for path, must in (("/privacy/", "사진은 서비스로 전송되지 않습니다"), ("/terms/", "이용약관")):
                 page.goto("http://127.0.0.1:8123" + path, wait_until="load")
